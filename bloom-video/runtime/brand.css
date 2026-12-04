@@ -1,0 +1,55 @@
+/* Bloom Seville brand for video scenes.
+   Fonts are the website's real files (bloomseville/website/site/assets/fonts), copied into
+   bloom-video/brand/ by `bv setup`, with the same @font-face rules as site.css.
+   Only Lora 400-700 (roman + italic) and Poppins 400 / 600 exist. Never ask for Poppins 500 or 700. */
+@font-face{font-family:'Lora';src:url('../brand/fonts/Lora-latin-wght.woff2') format('woff2');font-weight:400 700;font-style:normal}
+@font-face{font-family:'Lora';src:url('../brand/fonts/Lora-Italic-latin-wght.woff2') format('woff2');font-weight:400 700;font-style:italic}
+@font-face{font-family:'Poppins';src:url('../brand/fonts/Poppins-Regular.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Poppins';src:url('../brand/fonts/Poppins-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal}
+
+:root{
+  /* palette */
+  --blue:#0000FF;          /* accent only, never a ground */
+  --blue-soft:#4A4DF0;     /* mid blue ground, counts as blue on the grid */
+  --buganvilla:#D01F62;    /* dark ground */
+  --pink:#FFE1EC;          /* light ground */
+  --cream:#F7F4EC;         /* light ground */
+  --white:#FFFFFF;
+  --orange:#F0761F;        /* accent, ground sparingly */
+  --slate:#3A3D5C;         /* dark ground */
+  --ink:#0E1020;           /* text only, never a ground */
+  --tint:#EFEFFF;
+  --serif:'Lora',Georgia,serif;
+  --sans:'Poppins',system-ui,sans-serif;
+  --paper-shadow:0 18px 40px rgba(14,16,32,.16),0 4px 10px rgba(14,16,32,.10);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* the stage is the phone screen; the world is what the camera moves over */
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.panel{position:absolute;width:1080px;height:1920px;overflow:visible}
+.panel>.ground{position:absolute;inset:0}
+
+/* objects: clean rounded paper with soft shadows */
+.obj{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+.paper{background:#fff;border-radius:22px;box-shadow:var(--paper-shadow)}
+
+/* hook title: one big Lora line group, inside x 90-930 */
+#bv-hook{position:absolute;left:90px;width:840px;text-align:center;font-family:var(--serif);font-weight:400;
+  font-size:110px;line-height:1.08;letter-spacing:-.012em;pointer-events:none;text-wrap:balance}
+#bv-hook .accent{color:var(--pink)}
+
+/* captions: Poppins about 60px, 2-4 words, centred low but inside the playback safe zone */
+#bv-cap{position:absolute;left:180px;width:720px;text-align:center;font-family:var(--sans);font-weight:600;
+  font-size:60px;line-height:1.15;pointer-events:none;white-space:nowrap}
+#bv-cap.on-dark,#bv-hook.on-dark{color:#fff;-webkit-text-stroke:1.5px rgba(60,60,60,.5);paint-order:stroke fill;
+  text-shadow:0 3px 14px rgba(0,0,0,.28)}
+#bv-cap.on-light,#bv-hook.on-light{color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+
+/* safe zone overlay (?safe=1) */
+#bv-safe{position:absolute;inset:0;pointer-events:none;z-index:99}
+#bv-safe div{position:absolute}

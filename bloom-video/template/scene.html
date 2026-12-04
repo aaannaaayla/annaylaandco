@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="../../runtime/brand.css">
+<style>
+  /* scene-only styles. Never use CSS transitions or animations: everything moves from BV.onFrame. */
+  #bv-hook .sub{display:block;font-size:72px;margin-top:10px}
+  #bv-hook.on-light .accent{color:var(--buganvilla)}
+  .line{position:absolute;height:18px;border-radius:9px;background:#E7E4F2}
+  .box{position:absolute;width:46px;height:46px;border:4px solid #C9C6DA;border-radius:10px}
+  .url{position:absolute;left:0;width:1080px;text-align:center;font:600 50px var(--sans);color:#fff}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world">
+
+  <!-- 1. Hook, light pink: a letter lands, the school place gets its tick -->
+  <section id="p1">
+    <svg class="obj" id="facade1" style="left:0;top:1430px" width="1080" height="490" viewBox="0 0 1080 490">
+      <rect x="40" y="70" width="1000" height="440" rx="18" fill="#fff"/>
+      <g fill="#FFE1EC"><path d="M120 200a50 50 0 0 1 100 0v130H120z"/><path d="M300 200a50 50 0 0 1 100 0v130H300z"/>
+        <path d="M680 200a50 50 0 0 1 100 0v130H680z"/><path d="M860 200a50 50 0 0 1 100 0v130H860z"/></g>
+      <path d="M470 330a70 70 0 0 1 140 0v160H470z" fill="#D01F62"/>
+      <rect x="40" y="70" width="1000" height="26" fill="#F0761F"/>
+      <g id="tree1"><rect x="14" y="300" width="18" height="190" fill="#3A3D5C"/><circle cx="23" cy="280" r="92" fill="#5B9E6B"/>
+        <g fill="#F0761F"><circle cx="-10" cy="250" r="12"/><circle cx="50" cy="300" r="12"/><circle cx="20" cy="220" r="12"/></g></g>
+    </svg>
+    <div class="obj paper" id="letter" style="left:280px;top:700px;width:520px;height:600px">
+      <div class="line" style="left:56px;top:70px;width:230px;height:26px;background:#0000FF;opacity:.85"></div>
+      <div class="line" style="left:56px;top:150px;width:408px"></div>
+      <div class="line" style="left:56px;top:196px;width:380px"></div>
+      <div class="line" style="left:56px;top:242px;width:408px"></div>
+      <div class="line" style="left:56px;top:288px;width:300px"></div>
+      <div class="line" style="left:56px;top:360px;width:200px"></div>
+    </div>
+    <svg class="obj" id="tick1" style="left:640px;top:1050px" width="200" height="200" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="#0000FF"/>
+      <path d="M58 104l28 28 56-62" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <!-- 2. Soft blue: the school, the home and the paperwork lock together like a jigsaw -->
+  <section id="p2">
+    <svg class="obj" id="jhome" style="left:200px;top:320px" width="680" height="400" viewBox="-20 -60 680 400"></svg>
+    <svg class="obj" id="jpaper" style="left:200px;top:600px" width="680" height="400" viewBox="-20 -60 680 400"></svg>
+    <svg class="obj" id="jschool" style="left:200px;top:880px" width="680" height="400" viewBox="-20 -60 680 400"></svg>
+  </section>
+
+  <!-- 3. Cream: a pencil ticks the list, then the finished paper flies off as a plane -->
+  <section id="p3">
+    <div class="obj paper" id="list" style="left:250px;top:380px;width:580px;height:760px">
+      <div class="box" style="left:60px;top:90px"></div><div class="line" style="left:136px;top:104px;width:360px"></div>
+      <div class="box" style="left:60px;top:250px"></div><div class="line" style="left:136px;top:264px;width:320px"></div>
+      <div class="box" style="left:60px;top:410px"></div><div class="line" style="left:136px;top:424px;width:360px"></div>
+      <div class="box" style="left:60px;top:570px"></div><div class="line" style="left:136px;top:584px;width:280px"></div>
+      <svg class="obj tk" style="left:56px;top:80px" width="60" height="60" viewBox="0 0 60 60"><path d="M10 32l14 14 28-34" stroke="#0000FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="obj tk" style="left:56px;top:240px" width="60" height="60" viewBox="0 0 60 60"><path d="M10 32l14 14 28-34" stroke="#0000FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="obj tk" style="left:56px;top:400px" width="60" height="60" viewBox="0 0 60 60"><path d="M10 32l14 14 28-34" stroke="#0000FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="obj tk" style="left:56px;top:560px" width="60" height="60" viewBox="0 0 60 60"><path d="M10 32l14 14 28-34" stroke="#0000FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <svg class="obj" id="pencil" style="left:0;top:0" width="60" height="340" viewBox="0 0 60 340">
+      <rect x="8" y="0" width="44" height="40" rx="8" fill="#FFE1EC"/><rect x="8" y="36" width="44" height="12" fill="#C9C6DA"/>
+      <rect x="8" y="48" width="44" height="220" fill="#F0761F"/><path d="M8 268h44l-22 62z" fill="#F7E2C4"/><path d="M23 312h14l-7 18z" fill="#3A3D5C"/>
+    </svg>
+  </section>
+
+  <!-- 4. Buganvilla: the close. Sun up behind the city, the logo lands -->
+  <section id="p4">
+    <div class="obj" id="sun" style="left:110px;top:1000px;width:280px;height:280px;border-radius:50%;background:#F0761F"></div>
+    <svg class="obj" id="city" style="left:-20px;top:1380px" width="1120" height="560" viewBox="0 0 1120 560">
+      <path d="M0 200h180v-60h120v60h90V60h40l20-60 20 60h40v140h120v-80h140v80h180v-40h170v360H0z" fill="#FFE1EC"/>
+      <g fill="#D01F62" opacity=".35"><rect x="440" y="100" width="20" height="40" rx="10"/><rect x="480" y="100" width="20" height="40" rx="10"/>
+        <rect x="90" y="260" width="40" height="70" rx="20"/><rect x="250" y="260" width="40" height="70" rx="20"/><rect x="700" y="260" width="40" height="70" rx="20"/><rect x="900" y="260" width="40" height="70" rx="20"/></g>
+    </svg>
+    <img class="obj" id="logo" src="../../brand/img/logo-white.png" style="left:250px;top:470px;width:580px">
+    <div class="obj url" id="url" style="top:770px">bloomseville.com</div>
+    <svg class="obj" id="plane" style="left:-700px;top:900px" width="220" height="140" viewBox="0 0 220 140">
+      <path d="M4 70L216 4 120 136 96 86z" fill="#fff"/><path d="M96 86L216 4 70 76z" fill="#E7E4F2"/><path d="M96 86l24 50 6-60z" fill="#C9C6DA"/>
+    </svg>
+  </section>
+
+</div></div>
+
+<script src="out/words.js"></script>
+<script src="../../runtime/engine.js"></script>
+<script>
+const { at, endOf, p, tw, tf, lerp, ease } = BV;
+const $ = id => document.getElementById(id);
+
+// ---- the world: each panel on its own ground, light and dark alternating ----
+BV.panel('p1', 0, 0, '#FFE1EC');        // light pink
+BV.panel('p2', 1080, 0, '#4A4DF0');     // soft blue (dark)
+BV.panel('p3', 1080, 1920, '#F7F4EC');  // cream
+BV.panel('p4', 2160, 1920, '#D01F62');  // buganvilla (dark)
+
+// ---- the moments, all from the voice ----
+const T = {
+  school: at('school place'), hookEnd: endOf('and it is') + .2,
+  home: at('home'), paper: at('paperwork'), fit: at('fit together'),
+  part: at("that's the part"), withYou: at('with you'),
+  close: at("that's what we do"), logo: at('bloom seville'),
+};
+BV.setDuration(BV.voiceEnd() + 2.8);
+
+// ---- hook title: the topic is the biggest word ----
+BV.hook({ html: 'School places<span class="sub">in Seville, <span class="accent">Spain</span></span>', until: T.hookEnd, y: 360 });
+BV.captions({ y: 1330 });
+
+// ---- camera: travel from idea to idea, never cut ----
+BV.camera([
+  { t: 0, panel: 'p1', z: 1.03 },
+  { t: T.home - 1, panel: 'p1', z: 1.07, d: T.home - 1, e: 'sine' },   // slow push-in through the hook
+  { t: T.home - .05, panel: 'p2', z: 1.03, d: .85 },
+  { t: T.fit + 1, panel: 'p2', z: 1.08, d: 1.1, e: 'sine' },           // push in as it locks
+  { t: T.part + .05, panel: 'p3', z: 1.03, d: .85 },
+  { t: T.close + .05, panel: 'p4', z: 1.03, d: .9 },
+  { t: BV.duration, panel: 'p4', z: 1.06, d: BV.duration - T.close - .1, e: 'sine' },
+]);
+
+// ---- sound: an effect on every action, each distinct; music made for this piece ----
+BV.sfx('paper', 0.02);
+BV.sfx('stamp', T.school + .05);
+BV.sfx('whoosh', T.home - .9);
+BV.sfx('pop', T.home - .05);
+BV.sfx('paper', T.paper - .05, { gain: -2 });
+BV.sfx('click', T.fit + .05);
+BV.sfx('whoosh', T.part - .8, { gain: -2 });
+const ticks = [T.part + .15, T.part + .55, T.part + .95, T.withYou];
+ticks.forEach(t => BV.sfx('tick', t + .12));
+BV.sfx('swoosh', T.withYou + .45);
+BV.sfx('whoosh', T.close - .85, { gain: -3 });
+BV.sfx('chime', T.logo);
+BV.music({
+  mood: 'warm',
+  sections: [{ t: 0, energy: 'bare' }, { t: T.home - 1, energy: 'full' }, { t: T.part - .2, energy: 'quiet' }, { t: T.close - .6, energy: 'full' }],
+  endChord: T.logo,
+});
+
+// ---- jigsaw pieces (drawn once) ----
+function piece(svg, fill, top, bottom, icon) {
+  const w = 640, h = 280, r = 46, m = w / 2;
+  const topEdge = top === 'in' ? `H${m - r} A${r} ${r} 0 0 0 ${m + r} 0` : '';
+  const botEdge = bottom === 'out' ? `H${m + r} A${r} ${r} 0 0 1 ${m - r} ${h}` : '';
+  svg.innerHTML = `<filter id="sh${svg.id}" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0E1020" flood-opacity=".22"/></filter>
+    <path filter="url(#sh${svg.id})" fill="${fill}" d="M0 0 ${topEdge} H${w} V${h} ${botEdge} H0 Z"/>${icon}`;
+}
+piece($('jhome'), '#fff', 'flat', 'out',
+  '<path d="M250 175l70-60 70 60v80H250z" fill="#D01F62"/><rect x="300" y="200" width="40" height="55" rx="6" fill="#FFE1EC"/>');
+piece($('jpaper'), '#FFE1EC', 'in', 'out',
+  '<rect x="262" y="70" width="116" height="150" rx="12" fill="#fff"/><g fill="#C9C6DA"><rect x="282" y="100" width="76" height="12" rx="6"/><rect x="282" y="128" width="64" height="12" rx="6"/><rect x="282" y="156" width="76" height="12" rx="6"/></g>');
+piece($('jschool'), '#F7F4EC', 'in', 'flat',
+  '<path d="M230 220V130l90-50 90 50v90z" fill="#F0761F"/><rect x="300" y="160" width="40" height="60" rx="20" fill="#fff"/><rect x="230" y="220" width="180" height="14" fill="#3A3D5C"/>');
+
+// ---- every frame ----
+BV.onFrame(t => {
+  // 1. the letter drops in from above (moving in the first frame), then the tick stamps down on "school place"
+  const d = p(t, 0, .75, 'drop');
+  tf($('letter'), { y: lerp(-1100, 0, d), r: lerp(14, -2, d) + Math.sin(t * .8) * .6 });
+  const st = p(t, T.school, .32, 'drop');
+  tf($('tick1'), { s: lerp(1.9, 1, st), r: lerp(-20, -6, st), o: p(t, T.school - .05, .08, 'linear') });
+  tf($('tree1'), { r: Math.sin(t * 1.3) * 1.5 });
+
+  // 2. the school piece rises as we arrive, home and paperwork slide in on their words, all lock on "fit together"
+  const lock = p(t, T.fit, .45, 'spring');
+  const gap = lerp(34, 0, lock);
+  const bob = k => Math.sin(t * 2 + k) * 6 * (1 - lock);
+  tf($('jschool'), { y: lerp(700, 0, p(t, T.home - .5, .7, 'out')) + gap + bob(0) });
+  tf($('jhome'), { y: lerp(-1300, 0, p(t, T.home - .15, .55, 'back')) - gap + bob(1), r: (1 - lock) * -2 }); // drops from above: nothing is up there
+  tf($('jpaper'), { x: lerp(1100, 0, p(t, T.paper - .15, .55, 'back')), y: bob(2), r: (1 - lock) * 2 });
+  const pulse = Math.sin(p(t, T.fit + .3, .5, 'linear') * Math.PI) * .04;
+  ['jhome', 'jpaper', 'jschool'].forEach(id => { const el = $(id); el.style.scale = 1 + pulse; });
+
+  // 3. the pencil ticks each line; on "with you" the paper folds away into the plane
+  const tks = document.querySelectorAll('.tk');
+  const boxes = [[333, 493], [333, 653], [333, 813], [333, 973]]; // tick boxes, panel coordinates
+  let px = 900, py = 1300;
+  ticks.forEach((tt, k) => {
+    const prev = k ? boxes[k - 1] : [900, 1300];
+    const q = p(t, tt - .3, .3, 'inOut');
+    if (t >= tt - .3) { px = lerp(prev[0], boxes[k][0], q); py = lerp(prev[1], boxes[k][1], q); }
+    tf(tks[k], { s: p(t, tt + .1, .18, 'back'), o: p(t, tt + .1, .05, 'linear') });
+  });
+  const fold = p(t, T.withYou + .35, .35, 'in');
+  px = lerp(px, 1200, fold); py = lerp(py, 1500, fold);
+  tf($('pencil'), { x: px + 35 + Math.sin(t * 9) * 2 * (1 - fold), y: py - 316, r: 24 }); // tip lands on (px, py)
+  tf($('list'), { s: lerp(1, .25, fold), o: 1 - p(t, T.withYou + .55, .15, 'linear'), r: fold * 8 });
+
+  // 4. the plane flies from the list across to the close; the sun rises; the logo lands on "Bloom Seville"
+  const fly = p(t, T.withYou + .45, T.close + .4 - T.withYou, 'inOut');
+  tf($('plane'), { x: lerp(0, 1500, fly), y: lerp(0, -650, fly) + Math.sin(fly * Math.PI * 2) * 120, r: lerp(-8, -24, fly), o: t > T.withYou + .45 && fly < .98 ? 1 : 0 });
+  tf($('sun'), { y: lerp(260, -40, p(t, T.close - .6, 2.4, 'out')) });
+  const lg = p(t, T.logo - .1, .5, 'back');
+  tf($('logo'), { s: lerp(.6, 1, lg), y: lerp(40, 0, lg), o: p(t, T.logo - .1, .18, 'linear') });
+  tf($('url'), { y: lerp(30, 0, p(t, T.logo + .35, .4, 'out')), o: p(t, T.logo + .35, .3, 'linear') });
+  tf($('city'), { x: Math.sin(t * .5) * 6 });
+});
+
+BV.start();
+</script>
+</body>
+</html>

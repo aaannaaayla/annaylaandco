@@ -1,0 +1,13 @@
+# brand files are copied from the bloomseville repo by `bv setup`
+brand/
+# renders, recordings and working files
+pieces/*/out/
+pieces/*/*.m4a
+pieces/*/*.wav
+pieces/*/*.mp3
+pieces/*/*.mov
+pieces/*/*.mp4
+pieces/_sfx-demo/
+node_modules/
+__pycache__/
+pieces/example/

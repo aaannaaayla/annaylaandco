@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# bv: how we make videos for Bloom Seville. See README.md for the whole process.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LIB="$HERE/lib"
+PY="python3 -I"   # -I: never import stray files from the current folder
+
+usage() {
+  cat <<'EOF'
+bv setup                       install tools, copy fonts and logos from the bloomseville repo
+bv new <piece>                 start a piece from the template (pieces/<piece>/)
+bv animatic <piece>            word timings from script.txt, to build the scene before the voice exists
+bv voice <piece> <memo> [model]  clean + transcribe + take out retakes and long pauses (model: small.en)
+bv cut <piece>                 re-apply edit.json after reviewing out/transcript.txt
+bv still <piece> <t> [--safe]  one frame as a PNG, to look at a moment
+bv render <piece> [--fps 60] [--workers N]   the video frames (out/video.mp4, no audio)
+bv sound <piece>               music + sound effects + mix (out/mix.wav, -16 LUFS)
+bv cover <piece>               the cover (out/cover-9x16.png and the grid crop out/cover-3x4.jpg)
+bv export <piece>              upload file (1080x1920 60fps, cover as first two frames) + 30fps review file
+bv check <piece>               safe-zone contact sheet, cover grid check, first-second hook, file spec
+bv all <piece>                 cues, render, sound, cover, export, check
+bv sfx-demo                    write every sound effect to pieces/_sfx-demo/ to listen to
+EOF
+}
+
+piece_dir() {
+  local p="$1"
+  if [[ -d "$p" ]]; then (cd "$p" && pwd); elif [[ -d "$HERE/pieces/$p" ]]; then echo "$HERE/pieces/$p";
+  else echo "No piece '$p'. Start one with: bv new $p" >&2; exit 1; fi
+}
+
+need_brand() {
+  [[ -f "$HERE/brand/fonts/Lora-latin-wght.woff2" ]] || { echo "Brand fonts are missing. Run: bv setup" >&2; exit 1; }
+}
+
+cues() { node "$LIB/render.mjs" "$1" cues; }
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  setup) bash "$HERE/setup.sh" ;;
+  new)
+    [[ $# -ge 1 ]] || { usage; exit 1; }
+    [[ "$1" =~ ^[a-z0-9-]+$ ]] || { echo "Use a short lowercase slug with dashes, like iprem-student-visa" >&2; exit 1; }
+    dst="$HERE/pieces/$1"; [[ -e "$dst" ]] && { echo "pieces/$1 already exists" >&2; exit 1; }
+    cp -r "$HERE/template" "$dst"; mkdir -p "$dst/out"
+    echo "Started pieces/$1. Next: write script.txt (from the Notion page), then: bv animatic $1" ;;
+  animatic) d=$(piece_dir "$1"); $PY "$LIB/voice.py" animatic "$d" ;;
+  voice)
+    [[ $# -ge 2 ]] || { usage; exit 1; }
+    d=$(piece_dir "$1"); memo="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
+    $PY "$LIB/voice.py" ingest "$d" "$memo" "${3:-small.en}" ;;
+  cut) d=$(piece_dir "$1"); $PY "$LIB/voice.py" cut "$d" ;;
+  still) need_brand; d=$(piece_dir "$1"); node "$LIB/render.mjs" "$d" stills "$2" --prefix still ${3:-} ;;
+  render) need_brand; d=$(piece_dir "$1"); shift; cues "$d"; node "$LIB/render.mjs" "$d" video "$@" ;;
+  sound) d=$(piece_dir "$1"); cues "$d"; $PY "$LIB/music.py" "$d"; $PY "$LIB/sfx.py" "$d"; $PY "$LIB/mix.py" "$d" ;;
+  cover) need_brand; d=$(piece_dir "$1"); node "$LIB/render.mjs" "$d" cover; $PY "$LIB/finish.py" cover "$d" ;;
+  export) d=$(piece_dir "$1"); $PY "$LIB/finish.py" export "$d" ;;
+  check) need_brand; d=$(piece_dir "$1"); $PY "$LIB/finish.py" check "$d" ;;
+  all)
+    need_brand; d=$(piece_dir "$1"); shift
+    cues "$d"
+    node "$LIB/render.mjs" "$d" video "$@"
+    $PY "$LIB/music.py" "$d"; $PY "$LIB/sfx.py" "$d"; $PY "$LIB/mix.py" "$d"
+    node "$LIB/render.mjs" "$d" cover; $PY "$LIB/finish.py" cover "$d"
+    $PY "$LIB/finish.py" export "$d"
+    $PY "$LIB/finish.py" check "$d" ;;
+  sfx-demo) $PY "$LIB/sfx.py" --demo "$HERE/pieces/_sfx-demo" ;;
+  ""|-h|--help|help) usage ;;
+  *) echo "Unknown command: $cmd" >&2; usage; exit 1 ;;
+esac
